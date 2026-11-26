@@ -6,7 +6,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.example.domain.BankAccount;
 import org.example.dto.BankAccountState;
 import org.example.service.websocket.LiveBalanceWebSocketHandler;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
@@ -24,7 +23,7 @@ public class BalanceUpdater {
     private final List<String> accountsId = Arrays.asList("ACC002", "ACC003", "ACC004", "ACC005", "ACC006", "ACC007", "ACC008");
     private final Random random = new Random();
 
-    @Scheduled(fixedDelay = 3000)
+    //@Scheduled(fixedDelay = 3000)
     public void balanceChange() {
 
         var accId = accountsId.get(random.nextInt(accountsId.size()));

@@ -14,4 +14,6 @@ public class Constants {
     public static final String PATH_PHONE_WITH_DELAY = "/phone/delay";
     public static final String PATH_PHONE_WITHOUT_DELAY = "/phone";
     public static final String LIVE_BALANCE = "/ws/clients-balance";
+    public static final String CLIENTS_CACHE = "clients";
+    public static final String RICH_CLIENT_CACHE = "richClient";
 }

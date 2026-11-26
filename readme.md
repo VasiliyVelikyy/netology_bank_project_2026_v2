@@ -125,6 +125,16 @@ http://localhost:8080/api/degradation/cpu
 http://localhost:8080/api/degradation/slow-io
 
 
-
+# Websocket
 http://localhost:8080/live.html
+
+
+# Cache
+
+http://localhost:8080/api/client/ACC001
+http://localhost:8080/api/caffeine/client/ACC001
+http://localhost:8080/api//caffeine/client/rich/ACC001
+
+
+
 
