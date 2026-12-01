@@ -30,6 +30,12 @@ services:
       - COLLECTOR_OTLP_ENABLED=true
     restart: unless-stopped
 
+  redis-bank:
+    image: redis:latest
+    container_name: redis-bank
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
 
 volumes:
   prometheus_data:

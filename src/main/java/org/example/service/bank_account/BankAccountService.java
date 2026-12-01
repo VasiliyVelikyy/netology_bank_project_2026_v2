@@ -1,16 +1,32 @@
 package org.example.service.bank_account;
 
 
+import com.github.benmanes.caffeine.cache.Cache;
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
+import org.example.DataAccessException;
 import org.example.domain.BankAccount;
+import org.example.dto.BankAccountState;
 import org.example.repo.BankAccountRepository;
+
+import org.springframework.cache.CacheManager;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
+import org.springframework.cache.caffeine.CaffeineCache;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.TimeUnit;
 
 import static org.example.domain.ResultOperation.SUCCESS;
+import static org.example.util.Constants.CLIENTS_CACHE;
+import static org.example.util.Constants.RICH_CLIENT_CACHE;
 import static org.example.util.LoggingUtils.loggingMoneyTransfer;
 import static org.example.util.TaskSimulateWork.simulateCpuWorkWithCancelIfInterrupted;
 
@@ -18,13 +34,18 @@ import static org.example.util.TaskSimulateWork.simulateCpuWorkWithCancelIfInter
 @Service
 public class BankAccountService {
     private final BankAccountRepository bankAccountRepository;
-
     private final Object monitor = new Object();
+    private final Cache<String, BankAccountState> fallbackCache;
+    private final RedisTemplate<String, Object> redisTemplate;
 
-    public BankAccountService(BankAccountRepository bankAccountRepository) {
+    public BankAccountService(BankAccountRepository bankAccountRepository, CacheManager cacheManager, RedisTemplate<String, Object> template) {
         this.bankAccountRepository = bankAccountRepository;
+        Cache rawCache = ((CaffeineCache) cacheManager.getCache(CLIENTS_CACHE)).getNativeCache();
+        this.fallbackCache = (Cache<String, BankAccountState>) rawCache;
+        this.redisTemplate = template;
     }
 
+    @Transactional
     public BankAccount getAccount(String accountNumber) {
         Optional<BankAccount> account = bankAccountRepository.findById(accountNumber);
         return account.orElseThrow(() -> new RuntimeException("Счёт не найден: " + accountNumber));
@@ -33,7 +54,6 @@ public class BankAccountService {
     public Optional<BankAccount> getAccountOpt(String accountNumber) {
         return bankAccountRepository.findById(accountNumber);
     }
-
 
     public void transfer(String accountFrom, String accountTo, double amount) {
         BankAccount from = getAccount(accountFrom);
@@ -55,10 +75,10 @@ public class BankAccountService {
         bankAccountRepository.saveAll(bankAccounts);
     }
 
+
     public List<BankAccount> findAll() {
         return bankAccountRepository.findAll();
     }
-
 
     public void transferWithDoubleSync(String fromAcc, String toAcc, double amount) {
 
@@ -166,5 +186,69 @@ public class BankAccountService {
             return bankAccountRepository.findAll();
         }
         return Collections.emptyList();
+    }
+
+    @Cacheable(value = CLIENTS_CACHE, key = "#accNum")
+    public BankAccountState getClientBalanceByAccCaffeine(String accNum) {
+        log.info("Fetch account {}, from DB, cache miss", accNum);
+        var acc = getAccount(accNum);
+        return toDto(acc);
+    }
+
+
+    private BankAccountState toDto(BankAccount acc) {
+        return new BankAccountState(acc.getAccountNumber(), acc.getBalance());
+    }
+
+    @Transactional
+    @CacheEvict(value = CLIENTS_CACHE, key = "#accNum")
+    public BankAccountState updateClientBalanceByAccCaffeine(String accNum, double amount) {
+        var acc = getAccount(accNum);
+        acc.setBalance(amount);
+        return toDto(acc);
+    }
+
+    @Caching(
+            cacheable = @Cacheable(CLIENTS_CACHE),
+            put = @CachePut(cacheNames = RICH_CLIENT_CACHE, condition = "#result.balance>10000")
+    )
+    public BankAccountState getClientBalanceByAccCaffeineRich(String accNum) {
+        log.info("Fetch account {}, from DB, cache miss", accNum);
+        var acc = getAccount(accNum);
+        return toDto(acc);
+    }
+
+    public BankAccountState getClientBalanceByAccCaffeineFallback(String accNum) {
+        try {
+
+            BankAccount acc = bankAccountRepository.findByAccountNumberFallback(accNum);
+
+            if (acc == null) {
+                throw new EntityNotFoundException("entity not found");
+            }
+            var fresh = toDto(acc);
+
+            fallbackCache.put(fresh.accountNumber(), fresh);
+            return fresh;
+        } catch (DataAccessException | EntityNotFoundException e) {
+            log.error("error ,step to cache {}", e.getMessage());
+            var bankAccState = fallbackCache.getIfPresent(accNum);
+            if (bankAccState != null) {
+                return bankAccState;
+            }
+            log.error("Error get acc from fallback cache, ", e.getMessage());
+            throw new RuntimeException(e);
+        }
+    }
+
+    public BankAccountState saveRedis(String accNum, double amount) {
+
+        var state = new BankAccountState(accNum, amount);
+
+        String cacheKey = "client" + ":" + accNum;
+
+        redisTemplate.opsForValue().set(cacheKey, state, 60, TimeUnit.SECONDS);
+
+        return state;
     }
 }
