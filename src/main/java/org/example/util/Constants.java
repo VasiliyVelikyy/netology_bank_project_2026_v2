@@ -10,7 +10,7 @@ public class Constants {
     public static final String GEN_PREFIX = "GEN_ACC_-";
     public static final String ACC_1 = "ACC001";
     public static final String ACC_2 = "ACC002";
-    public static final String HOST = "http://localhost:8080/api";
+    public static final String HOST = "http://localhost:8082/api";
     public static final String PATH_PHONE_WITH_DELAY = "/phone/delay";
     public static final String PATH_PHONE_WITHOUT_DELAY = "/phone";
     public static final String LIVE_BALANCE = "/ws/clients-balance";
