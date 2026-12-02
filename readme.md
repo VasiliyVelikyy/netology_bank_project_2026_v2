@@ -137,4 +137,7 @@ http://localhost:8080/api//caffeine/client/rich/ACC001
 
 
 
+# Hexagonal Architecture
 
+http://localhost:8080/api/aggregate/grpc
+http://localhost:8080/api/aggregate/rest

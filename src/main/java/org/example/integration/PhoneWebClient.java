@@ -8,6 +8,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import java.util.concurrent.CompletableFuture;
 
 import static org.example.util.Constants.HOST;
+import static org.example.util.Constants.PATH_PHONE_WITHOUT_DELAY;
 
 @Slf4j
 @Component
@@ -37,6 +38,10 @@ public class PhoneWebClient {
                 .retrieve()
                 .bodyToMono(String.class)
                 .toFuture();
+    }
+
+    public CompletableFuture<String> getPhoneNumberAsync(String accountNumber) {
+       return getPhoneNumberAsync(accountNumber,PATH_PHONE_WITHOUT_DELAY);
     }
 
     public String getPhoneNumberSyncStrict(String accountNumber, String endpointPath) {

@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package netology_bank.phone;
+
+option java_multiple_files = true;
+option java_package = "netology_bank_project_2026.grpc";
+option java_outer_classname = "PhoneProto";
+
+service PhoneService{
+  rpc GetPhoneNumber (PhoneRequest) returns (PhoneResponse);
+}
+
+
+message PhoneRequest{
+  string accountNumber = 1;
+}
+
+
+message PhoneResponse{
+  string phoneNumber = 1;
+}
