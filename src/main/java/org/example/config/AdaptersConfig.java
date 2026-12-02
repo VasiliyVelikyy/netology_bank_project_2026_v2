@@ -14,7 +14,7 @@ import java.util.concurrent.Executor;
 @Configuration
 public class AdaptersConfig {
 
-    @Bean("grpcAggregationSerice")
+    @Bean
     public ClientAggregationCoreService grpcAggregationService(
             AccountRepositoryPort accountRepositoryPort,
             GrpcPhoneNumberAdapter grpcPhoneNumberAdapter,
@@ -24,10 +24,9 @@ public class AdaptersConfig {
                 accountRepositoryPort,
                 grpcPhoneNumberAdapter,
                 asyncExecutor);
-
     }
 
-    @Bean("restAggregationSerice")
+    @Bean
     public ClientAggregationCoreService restAggregationService(
             AccountRepositoryPort accountRepositoryPort,
             WebClientPhoneNumberAdapter webClientPhoneNumberAdapter,

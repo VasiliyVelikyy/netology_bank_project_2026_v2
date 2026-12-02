@@ -17,8 +17,8 @@ public class HexagonalArchDemonstrateController {
     private final ClientAggregationCoreService grpcService;
 
     public HexagonalArchDemonstrateController(
-            @Qualifier("restAggregationSerice") ClientAggregationCoreService restService,
-            @Qualifier("grpcAggregationSerice") ClientAggregationCoreService grpcService) {
+            @Qualifier("restAggregationService") ClientAggregationCoreService restService,
+            @Qualifier("grpcAggregationService") ClientAggregationCoreService grpcService) {
         this.restService = restService;
         this.grpcService = grpcService;
     }

@@ -9,7 +9,6 @@ import lombok.extern.slf4j.Slf4j;
 import netology_bank_project_2026.grpc.PhoneRequest;
 import netology_bank_project_2026.grpc.PhoneResponse;
 import netology_bank_project_2026.grpc.PhoneServiceGrpc;
-import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.CompletableFuture;
@@ -40,7 +39,7 @@ public class PhoneNumberGrpcClient {
     }
 
 
-    private static @NonNull FutureCallback<PhoneResponse> createCallback(CompletableFuture<String> resultFuture) {
+    private static FutureCallback<PhoneResponse> createCallback(CompletableFuture<String> resultFuture) {
         return new FutureCallback<>() {
             @Override
             public void onSuccess(PhoneResponse response) {
