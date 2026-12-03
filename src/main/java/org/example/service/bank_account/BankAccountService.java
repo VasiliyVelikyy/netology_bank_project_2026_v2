@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
@@ -48,7 +49,7 @@ public class BankAccountService {
     @Transactional
     public BankAccount getAccount(String accountNumber) {
         Optional<BankAccount> account = bankAccountRepository.findById(accountNumber);
-        return account.orElseThrow(() -> new RuntimeException("Счёт не найден: " + accountNumber));
+        return account.orElseThrow(() -> new NoSuchElementException("Счёт не найден: " + accountNumber));
     }
 
     public Optional<BankAccount> getAccountOpt(String accountNumber) {
@@ -250,5 +251,11 @@ public class BankAccountService {
         redisTemplate.opsForValue().set(cacheKey, state, 60, TimeUnit.SECONDS);
 
         return state;
+    }
+
+    @Transactional
+    public BankAccount findByAccNumForUpdate(String accNum){
+        return bankAccountRepository.findByAccNumForUpdate(accNum)
+                .orElseThrow(()-> new NoSuchElementException("Счёт не найден: " + accNum));
     }
 }

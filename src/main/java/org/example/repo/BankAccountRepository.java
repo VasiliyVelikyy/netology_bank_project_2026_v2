@@ -1,10 +1,14 @@
 package org.example.repo;
 
+import jakarta.persistence.LockModeType;
 import org.example.DataAccessException;
 import org.example.domain.BankAccount;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public interface BankAccountRepository extends JpaRepository<BankAccount, String> {
@@ -26,4 +30,8 @@ public interface BankAccountRepository extends JpaRepository<BankAccount, String
         }
         return findByAccountNumber(accNum);
     }
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT b FROM BankAccount b WHERE b.accountNumber =:accountNumber")
+    Optional<BankAccount> findByAccNumForUpdate(String accountNumber);
 }
