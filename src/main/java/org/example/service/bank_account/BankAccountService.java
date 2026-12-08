@@ -2,7 +2,9 @@ package org.example.service.bank_account;
 
 
 import com.github.benmanes.caffeine.cache.Cache;
+import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.example.DataAccessException;
@@ -38,6 +40,8 @@ public class BankAccountService {
     private final Object monitor = new Object();
     private final Cache<String, BankAccountState> fallbackCache;
     private final RedisTemplate<String, Object> redisTemplate;
+    @PersistenceContext
+    private EntityManager entityManager;
 
     public BankAccountService(BankAccountRepository bankAccountRepository, CacheManager cacheManager, RedisTemplate<String, Object> template) {
         this.bankAccountRepository = bankAccountRepository;
@@ -72,8 +76,24 @@ public class BankAccountService {
         return bankAccountRepository.count();
     }
 
-    public void saveAll(List<BankAccount> bankAccounts) {
-        bankAccountRepository.saveAll(bankAccounts);
+    @Transactional
+    public void saveAll(List<BankAccount> accounts) {
+        for (BankAccount account : accounts) {
+            entityManager.persist(account);
+        }
+
+        for (BankAccount account : accounts) {
+
+            if (account.getAccountInfo() != null) {
+                entityManager.persist(account.getAccountInfo());
+            }
+
+            if (account.getAccountRisk() != null) {
+                entityManager.persist(account.getAccountRisk());
+            }
+        }
+
+        entityManager.flush();
     }
 
 

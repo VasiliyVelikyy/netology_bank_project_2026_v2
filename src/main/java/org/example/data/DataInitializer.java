@@ -114,7 +114,7 @@ public class DataInitializer {
         ));
 
 
-        IntStream.rangeClosed(9, 8 + ACCOUNT_COUNT)
+        IntStream.rangeClosed(9,  ACCOUNT_COUNT)
                 .mapToObj(i -> buildProfile(
                         GEN_PREFIX + i,
                         1000.0 + (i * 37L % 100_000),

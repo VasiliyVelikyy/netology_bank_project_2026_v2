@@ -40,6 +40,8 @@ public class MongoProfileService {
 
         evaluateExecutionTime(start);
 
+        log.info("mongo filter status {}, minrisk {}, found {}", status, minRisk, accounts.size());
+
         return accounts.stream().map(this::toDto).toList();
 
     }
