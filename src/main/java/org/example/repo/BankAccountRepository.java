@@ -34,4 +34,17 @@ public interface BankAccountRepository extends JpaRepository<BankAccount, String
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT b FROM BankAccount b WHERE b.accountNumber =:accountNumber")
     Optional<BankAccount> findByAccNumForUpdate(String accountNumber);
+
+
+    @Query("SELECT b FROM BankAccount b " +
+            "JOIN FETCH b.accountInfo " +
+            "JOIN FETCH b.accountRisk")
+    List<BankAccount> findAllWithDetails();
+
+
+    @Query("SELECT b FROM BankAccount b " +
+            "JOIN FETCH b.accountInfo ai " +
+            "JOIN FETCH b.accountRisk ar " +
+            "WHERE ai.status = :status AND ar.riskScore > :minRisk")
+    List<BankAccount>  findByStatusAndRisk(String status, int minRisk);
 }

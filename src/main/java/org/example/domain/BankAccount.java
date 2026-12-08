@@ -1,18 +1,25 @@
 package org.example.domain;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.web.bind.annotation.GetMapping;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 
 @Entity
 @Table(name = "bank_accounts")
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class BankAccount {
+
     @Id
     @Column(name = "account_number", length = 20)
     private String accountNumber;
@@ -20,8 +27,11 @@ public class BankAccount {
     @Column(name = "balance", nullable = false)
     private double balance;
 
-    public BankAccount() {
-    }
+    @OneToOne(mappedBy = "bankAccount", fetch = FetchType.LAZY)
+    private AccountInfo accountInfo;
+
+    @OneToOne(mappedBy = "bankAccount",fetch = FetchType.LAZY)
+    private AccountRisk accountRisk;
 
     public BankAccount(String accountNumber, double balance) {
         this.accountNumber = accountNumber;
@@ -29,4 +39,11 @@ public class BankAccount {
     }
 
 
+    @Override
+    public String toString() {
+        return "BankAccount{" +
+                "accountNumber='" + accountNumber + '\'' +
+                ", balance=" + balance +
+                '}';
+    }
 }
