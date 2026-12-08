@@ -27,12 +27,10 @@ public class BankAccount {
     @Column(name = "balance", nullable = false)
     private double balance;
 
-    @OneToOne(mappedBy = "bankAccount", fetch = FetchType.LAZY,
-            cascade = CascadeType.PERSIST, orphanRemoval = true)
+    @OneToOne(mappedBy = "bankAccount", fetch = FetchType.LAZY)
     private AccountInfo accountInfo;
 
-    @OneToOne(mappedBy = "bankAccount", fetch = FetchType.LAZY,
-            cascade = CascadeType.PERSIST, orphanRemoval = true)
+    @OneToOne(mappedBy = "bankAccount",fetch = FetchType.LAZY)
     private AccountRisk accountRisk;
 
     public BankAccount(String accountNumber, double balance) {

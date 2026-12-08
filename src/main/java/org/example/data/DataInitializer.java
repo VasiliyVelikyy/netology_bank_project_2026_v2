@@ -31,7 +31,7 @@ import static org.example.util.TimeUtil.evaluateExecutionTime;
 @Slf4j
 public class DataInitializer {
     private final BankAccountService bankAccountService;
-    private final BankAccountProfileRepo bankProfRepo;
+    private final BankAccountProfileRepo profRepo;
 
     private final EntityManagerFactory entityManagerFactory;
 
@@ -40,47 +40,47 @@ public class DataInitializer {
 
     @PostConstruct
     public void init() {
-//        long startTime = System.nanoTime();
-//
-//        List<BankAccount> accounts = IntStream.rangeClosed(9, ACCOUNT_COUNT)
-//                .mapToObj(i -> {
-//                    BankAccount account = new BankAccount(GEN_PREFIX + i, 1000.0);
-//
-//                    AccountInfo info = new AccountInfo();
-//                    info.setCurrency(currencies[i % currencies.length]);
-//                    info.setStatus(statuses[i % statuses.length]);
-//                    info.setCreatedAt(LocalDateTime.now());
-//                    info.setBankAccount(account);
-//
-//                    AccountRisk risk = new AccountRisk();
-//                    risk.setRiskScore(i % 101);
-//                    risk.setBankAccount(account);
-//
-//                    account.setAccountInfo(info);
-//                    account.setAccountRisk(risk);
-//                    return account;
-//                })
-//                .collect(Collectors.toList());
-//
-//        long infoCount = accounts.stream()
-//                .filter(a -> a.getAccountInfo() != null)
-//                .count();
-//
-//        long riskCount = accounts.stream()
-//                .filter(a -> a.getAccountRisk() != null)
-//                .count();
-//
-//        System.out.println("Accounts: " + accounts.size());
-//        System.out.println("AccountInfo: " + infoCount);
-//        System.out.println("AccountRisk: " + riskCount);
-//
-//
-//        bankAccountService.saveAll(accounts);
+        long startTime = System.nanoTime();
+
+        List<BankAccount> accounts = IntStream.rangeClosed(9, ACCOUNT_COUNT)
+                .mapToObj(i -> {
+                    BankAccount account = new BankAccount(GEN_PREFIX + i, 1000.0);
+
+                    AccountInfo info = new AccountInfo();
+                    info.setCurrency(currencies[i % currencies.length]);      // <-- чередование
+                    info.setStatus(statuses[i % statuses.length]);
+                    info.setCreatedAt(LocalDateTime.now());
+                    info.setBankAccount(account);
+
+                    AccountRisk risk = new AccountRisk();
+                    risk.setRiskScore(i % 101);
+                    risk.setBankAccount(account);
+
+                    account.setAccountInfo(info);
+                    account.setAccountRisk(risk);
+                    return account;
+                })
+                .collect(Collectors.toList());
+
+        long infoCount = accounts.stream()
+                .filter(a -> a.getAccountInfo() != null)
+                .count();
+
+        long riskCount = accounts.stream()
+                .filter(a -> a.getAccountRisk() != null)
+                .count();
+
+        System.out.println("Accounts: " + accounts.size());
+        System.out.println("AccountInfo: " + infoCount);
+        System.out.println("AccountRisk: " + riskCount);
+
+
+        bankAccountService.saveAll(accounts);
 
 
         initMongoData();
         log.info("Инициализировано {},  счетов.", ACCOUNT_COUNT);
-     //   evaluateExecutionTime(startTime);
+        evaluateExecutionTime(startTime);
 
         printStatistics();
     }
@@ -100,7 +100,7 @@ public class DataInitializer {
     }
 
     public void initMongoData() {
-        bankProfRepo.deleteAll();
+        profRepo.deleteAll();
 
         List<BankAccountProfile> profiles = new ArrayList<>(List.of(
                 buildProfile("ACC001", 100000.0, "USD", "ACTIVE", 20),
@@ -123,7 +123,7 @@ public class DataInitializer {
                         i % 101
                 ))
                 .forEach(profiles::add);
-        bankProfRepo.saveAll(profiles);
+        profRepo.saveAll(profiles);
     }
 
     private BankAccountProfile buildProfile(String number, double balance,
