@@ -13,24 +13,24 @@ import java.time.LocalDateTime;
 @Table(name = "account_info")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class AccountInfo {
 
     @Id
-    @Column(length = 20)
+    @Column(name = "account_number", length = 20)
     private String accountNumber;
 
-    @Column(length = 3, nullable = false)
+    @Column(name = "currency", length = 3, nullable = false)
     private String currency;
 
-    @Column(length = 20, nullable = false)
+    @Column(name = "status", length = 20, nullable = false)
     private String status;
 
-    @Column
+    @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
 
-    @Column
+    @Column(name = "last_transaction_at")
     private LocalDateTime lastTransactionAt;
 
     @OneToOne

@@ -13,22 +13,23 @@ import java.time.LocalDateTime;
 @Table(name = "account_risk")
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class AccountRisk {
     @Id
-    @Column(length = 20)
+    @Column(name = "account_number", length = 20)
     private String accountNumber;
 
-    @Column
+    @Column(name = "risk_score")
     private Integer riskScore;
 
-    @Column
+    @Column(name = "last_credit")
     private LocalDateTime lastCredit;
 
     @OneToOne
     @MapsId
-    @JoinColumn(name = "account_number")
+    @JoinColumn(name = "account_number", referencedColumnName = "account_number")
     private BankAccount bankAccount;
 
 }
+

@@ -152,5 +152,4 @@ http://localhost:8080/api/jpa/problems/mongo/profile/ACC001
 
 
 http://localhost:8080/api/jpa/problems/h2/profile/filter?satus=ACTIVE&minRisk=50
-http://localhost:8080/api/jpa/problems/mongo/profile/filter?satus=ACTIVE&minRisk=50
-
+http://localhost:8080/api/jpa/problems/mongo/profile/filter?status=ACTIVE&minRisk=50

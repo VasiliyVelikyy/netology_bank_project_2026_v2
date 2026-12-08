@@ -22,7 +22,6 @@ public class JpaProblemsService {
         return getBankAccDto(accounts);
     }
 
-
     public List<BankAccountDto> getAccountWithoutNPlusOne() {
         List<BankAccount> accounts = bankAccountRepository.findAllWithDetails();
         return getBankAccDto(accounts);
@@ -39,7 +38,6 @@ public class JpaProblemsService {
         return getBankAccDto(accounts);
 
     }
-
 
     private List<BankAccountDto> getBankAccDto(List<BankAccount> accounts) {
         return accounts.stream()
