@@ -32,7 +32,7 @@ public class DegradationDemonstrateService {
 
     private Map<String, BankAccount> clientMap;
 
-    @EventListener(ApplicationReadyEvent.class)
+   // @EventListener(ApplicationReadyEvent.class)
     public void initCache() {
         var accounts = bankAccountService.findAll();
         clientMap = accounts.stream().collect(Collectors.toConcurrentMap(

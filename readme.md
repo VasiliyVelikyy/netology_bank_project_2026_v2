@@ -141,3 +141,16 @@ http://localhost:8080/api//caffeine/client/rich/ACC001
 
 http://localhost:8080/api/aggregate/grpc
 http://localhost:8080/api/aggregate/rest
+
+
+# DB problem
+http://localhost:8080/api/jpa/problems/account-bad
+http://localhost:8080/api/jpa/problems/account-good
+
+http://localhost:8080/api/jpa/problems/mongo/profile/ACC001
+
+
+
+http://localhost:8080/api/jpa/problems/h2/profile/filter?satus=ACTIVE&minRisk=50
+http://localhost:8080/api/jpa/problems/mongo/profile/filter?satus=ACTIVE&minRisk=50
+

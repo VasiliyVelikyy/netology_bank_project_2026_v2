@@ -54,6 +54,18 @@ services:
       - --kafka-addr=0.0.0.0:9092         # Адрес прослушивания внутри контейнера (на всех сетевых интерфейсах)
       - --advertise-kafka-addr=localhost:9092 # Адрес, который брокер сообщает клиентам (Spring Boot) при подключении
 
+  mongodb:
+    image: mongo:7-jammy
+    container_name: demo-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+
 volumes:
   prometheus_data:
   grafana_data:
+  mongodb_data:

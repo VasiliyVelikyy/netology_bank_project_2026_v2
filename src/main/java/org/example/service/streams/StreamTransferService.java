@@ -28,7 +28,7 @@ public class StreamTransferService implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
-        operations = transferGeneratorService.generateTransfer(TRANSFER_COUNT);
+      //  operations = transferGeneratorService.generateTransfer(TRANSFER_COUNT);
     }
 
     public String startStream() {
