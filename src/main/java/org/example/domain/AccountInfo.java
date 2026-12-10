@@ -9,6 +9,8 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
+import static org.example.domain.BankAccount.ACCOUNT_NUMBER;
+
 @Entity
 @Table(name = "account_info")
 @Getter
@@ -18,7 +20,7 @@ import java.time.LocalDateTime;
 public class AccountInfo {
 
     @Id
-    @Column(name = "account_number", length = 20)
+    @Column(name = ACCOUNT_NUMBER, length = 20)
     private String accountNumber;
 
     @Column(name = "currency", length = 3, nullable = false)
@@ -35,6 +37,6 @@ public class AccountInfo {
 
     @OneToOne
     @MapsId
-    @JoinColumn(name = "account_number")
+    @JoinColumn(name = ACCOUNT_NUMBER)
     private BankAccount bankAccount;
 }

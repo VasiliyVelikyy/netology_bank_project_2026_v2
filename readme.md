@@ -150,6 +150,13 @@ http://localhost:8080/api/jpa/problems/account-good
 http://localhost:8080/api/jpa/problems/mongo/profile/ACC001
 
 
-
+# Jpa problems
 http://localhost:8080/api/jpa/problems/h2/profile/filter?status=ACTIVE&minRisk=50
 http://localhost:8080/api/jpa/problems/mongo/profile/filter?status=ACTIVE&minRisk=50
+http://localhost:8080/api/jpa/problems/account-pagination?page=0&size=30
+
+http://localhost:8080/api/jpa/problems/account-pagination?page=0&size=30&sort=balance
+
+
+http://localhost:8080/api/jpa/problems/account-pagination?page=0&size=30&sort=balance&direction=desc
+

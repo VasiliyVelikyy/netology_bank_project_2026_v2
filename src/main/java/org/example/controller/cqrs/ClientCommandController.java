@@ -19,7 +19,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class ClientCommandController {
     private final ClientCommandService clientCommandService;
 
-
     @PostMapping("/deposit")
     public ResponseEntity<Void> deposit(@RequestBody DepositRequest depositRequest){
         clientCommandService.deposite(depositRequest);

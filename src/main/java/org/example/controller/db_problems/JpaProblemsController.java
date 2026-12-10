@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.example.dto.BankAccountDto;
 import org.example.service.db_problem.JpaProblemsService;
 import org.example.service.db_problem.MongoProfileService;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -37,11 +38,18 @@ public class JpaProblemsController {
         return jpaProblemsService.getAccountByAccNumFilter(status, minRisk);
     }
 
-
     @GetMapping("/mongo/profile/filter")
     public List<BankAccountDto> getAccountByAccNumMongoFilter(@RequestParam String status,
                                                               @RequestParam int minRisk) {
         return mongoProfileService.getAccountByAccNumMongoFilter(status, minRisk);
+    }
+
+    @GetMapping("/account-pagination")
+    public Page<BankAccountDto> getAccountPaginated(@RequestParam(defaultValue = "0") int page,
+                                                    @RequestParam(defaultValue = "20") int size,
+                                                    @RequestParam(required = false) String sort,
+                                                    @RequestParam(required = false) String direction) {
+        return jpaProblemsService.getAccountPaginated(page, size, sort, direction);
     }
 
 }

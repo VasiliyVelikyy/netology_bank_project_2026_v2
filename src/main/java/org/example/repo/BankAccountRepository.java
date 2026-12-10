@@ -3,6 +3,9 @@ package org.example.repo;
 import jakarta.persistence.LockModeType;
 import org.example.DataAccessException;
 import org.example.domain.BankAccount;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
@@ -46,5 +49,10 @@ public interface BankAccountRepository extends JpaRepository<BankAccount, String
             "JOIN FETCH b.accountInfo ai " +
             "JOIN FETCH b.accountRisk ar " +
             "WHERE ai.status = :status AND ar.riskScore > :minRisk")
-    List<BankAccount>  findByStatusAndRisk(String status, int minRisk);
+    List<BankAccount> findByStatusAndRisk(String status, int minRisk);
+
+
+    @EntityGraph(attributePaths = {"accountInfo", "accountRisk"})
+    Page<BankAccount> findAll(Pageable pageable);
 }
+

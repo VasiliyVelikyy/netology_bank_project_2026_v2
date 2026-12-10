@@ -5,10 +5,15 @@ import lombok.extern.slf4j.Slf4j;
 import org.example.domain.BankAccount;
 import org.example.dto.BankAccountDto;
 import org.example.repo.BankAccountRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+import static org.example.domain.BankAccount.ACCOUNT_NUMBER;
 import static org.example.util.TimeUtil.evaluateExecutionTime;
 
 @Service
@@ -41,15 +46,34 @@ public class JpaProblemsService {
 
     private List<BankAccountDto> getBankAccDto(List<BankAccount> accounts) {
         return accounts.stream()
-                .map(acc -> new BankAccountDto(
-                        acc.getAccountNumber(),
-                        acc.getBalance(),
-                        acc.getAccountInfo() != null ? acc.getAccountInfo().getCurrency() : null,
-                        acc.getAccountInfo() != null ? acc.getAccountInfo().getStatus() : null,
-                        acc.getAccountRisk() != null ? acc.getAccountRisk().getRiskScore() : null
+                .map(this::toDto)
+                .toList();
+    }
 
-                )).toList();
+    private BankAccountDto toDto(BankAccount acc) {
+        return new BankAccountDto(
+                acc.getAccountNumber(),
+                acc.getBalance(),
+                acc.getAccountInfo() != null ? acc.getAccountInfo().getCurrency() : null,
+                acc.getAccountInfo() != null ? acc.getAccountInfo().getStatus() : null,
+                acc.getAccountRisk() != null ? acc.getAccountRisk().getRiskScore() : null);
     }
 
 
+    public Page<BankAccountDto> getAccountPaginated(int page, int size, String sort, String direction) {
+        int softPage = Math.max(page, 0);
+
+        int safeSize = Math.clamp(size, 1, 100);
+
+        String sortField = (sort == null || sort.isBlank()) ? ACCOUNT_NUMBER : sort;
+
+        Sort.Direction sortDirection = "desc".equalsIgnoreCase(direction)
+                ? Sort.Direction.DESC
+                : Sort.Direction.ASC;
+
+        Pageable pageable = PageRequest.of(softPage, safeSize, Sort.by(sortDirection, sortField));
+
+        Page<BankAccount> accountsPage = bankAccountRepository.findAll(pageable);
+        return accountsPage.map(this::toDto);
+    }
 }
