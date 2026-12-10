@@ -3,11 +3,6 @@ package org.example.domain;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.Setter;
-import org.springframework.web.bind.annotation.GetMapping;
-import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
@@ -19,9 +14,10 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class BankAccount {
+    public static final String ACCOUNT_NUMBER = "accountNumber";
 
     @Id
-    @Column(name = "account_number", length = 20)
+    @Column(name = ACCOUNT_NUMBER, length = 20)
     private String accountNumber;
 
     @Column(name = "balance", nullable = false)
@@ -30,7 +26,7 @@ public class BankAccount {
     @OneToOne(mappedBy = "bankAccount", fetch = FetchType.LAZY)
     private AccountInfo accountInfo;
 
-    @OneToOne(mappedBy = "bankAccount",fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "bankAccount", fetch = FetchType.LAZY)
     private AccountRisk accountRisk;
 
     public BankAccount(String accountNumber, double balance) {

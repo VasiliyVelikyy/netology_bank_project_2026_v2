@@ -9,6 +9,8 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
+import static org.example.domain.BankAccount.ACCOUNT_NUMBER;
+
 @Entity
 @Table(name = "account_risk")
 @Getter
@@ -17,7 +19,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class AccountRisk {
     @Id
-    @Column(name = "account_number", length = 20)
+    @Column(name = ACCOUNT_NUMBER, length = 20)
     private String accountNumber;
 
     @Column(name = "risk_score")
@@ -28,7 +30,7 @@ public class AccountRisk {
 
     @OneToOne
     @MapsId
-    @JoinColumn(name = "account_number", referencedColumnName = "account_number")
+    @JoinColumn(name = ACCOUNT_NUMBER, referencedColumnName = ACCOUNT_NUMBER)
     private BankAccount bankAccount;
 
 }
